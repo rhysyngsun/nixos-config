@@ -149,17 +149,17 @@
   };
   rhysyngsun-agent-skills = {
     pname = "rhysyngsun-agent-skills";
-    version = "88fe29b7b592bb6df56a2bfbaed27e24504c3282";
+    version = "f2d859c5f88d5bec194c06c51596f64a3226d3cf";
     src = fetchgit {
       url = "https://github.com/rhysyngsun/agent-skills.git";
-      rev = "88fe29b7b592bb6df56a2bfbaed27e24504c3282";
+      rev = "f2d859c5f88d5bec194c06c51596f64a3226d3cf";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-xCFEJ1QQv4Fu+KGOhph5Oxdup9LFVpqUBaItQwHR6UM=";
+      sha256 = "sha256-Gs1oN4dFwraF//HYJYCg0Re8mZwW3znL2/DL7BpHJNg=";
     };
-    date = "2026-11-24";
+    date = "2026-12-02";
   };
   tree-sitter-noy = {
     pname = "tree-sitter-noy";

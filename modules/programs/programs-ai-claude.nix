@@ -92,6 +92,16 @@
         # credentials. Both passed CI. Neither was caught by reading the diff -
         # only by making the check fail on purpose.
         ci = ruleFile "ci";
+
+        # A skill is only a procedure if it is followed as one. The two
+        # failures behind this are both silent: the `stacked-prs` skill
+        # skipped entirely, so two dependent PRs went out unlinked and the
+        # restack that followed left orphaned code behind; and a skill's
+        # prescribed AskUserQuestion gate answered with prose listing the
+        # options, which reads like a question and collects no answer.
+        # Neither is visible in a diff, which is why it is a rule and not a
+        # hook.
+        skills = ruleFile "skills";
       };
 
       # Advisory, never blocking. Buggy agent-authored shell is the single
