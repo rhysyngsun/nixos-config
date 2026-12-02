@@ -4,6 +4,7 @@
     {
       config,
       pkgs,
+      pkgs-unstable,
       lib,
       ...
     }:
@@ -214,6 +215,7 @@
       programs.git.ignores = [ ".claude/" ];
       programs.claude-code = {
         enable = true;
+        package = pkgs-unstable.claude-code;
         inherit rules;
 
         mcpServers.lean-ctx = {
