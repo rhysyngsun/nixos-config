@@ -17,6 +17,8 @@
           coreutils
           # setsid - the popup has to outlive the hook, see claude-notify.sh.
           util-linux
+          # gdbus - closes a session's popup once you are back at it.
+          glib
           # Already in this user's closure via programs-wezterm, so naming it
           # here costs nothing and pins the focus call to a real path.
           wezterm

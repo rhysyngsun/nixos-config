@@ -21,6 +21,8 @@
           coreutils
           # setsid - the popup has to outlive the call, see claude-notify.sh.
           util-linux
+          # gdbus - closes a session's popup once you are back at it.
+          glib
           wezterm
           # KWin scripting; the only way to raise a window under Plasma Wayland.
           kdotool

@@ -40,11 +40,19 @@ action="${1:-}"
 # The blocking half, re-entered as a detached process by `send`. Plasma stacks
 # notifications from the same app, so without a replace-id a busy day leaves a
 # column of dead popups. Reusing one id per session also makes "finished"
-# supersede "needs you" - and supersession closes the superseded popup, so its
-# waiting notify-send exits without reporting a click. A stale focus cannot fire.
+# supersede "needs you".
+#
+# Supersession is not a close: the notification keeps its id and no
+# NotificationClosed is sent, so the superseded notify-send would wait until
+# the final dismissal - forever, for a critical popup nobody dismisses. `send`
+# reaps it before raising the next one, which keeps each session to a single
+# waiter and means a stale focus cannot fire. The pid recorded is the process
+# group leader (setsid made it one), so killing the group takes the
+# notify-send child down with it.
 popup() {
   local urgency="$1" expire="$2" title="$3" body="$4" nid="$5" pane="$6"
   local -a extra=()
+  echo "$$" >"${nid%.nid}.pid"
   if [ -s "$nid" ]; then
     extra+=(--replace-id="$(cat "$nid")")
   fi
@@ -96,8 +104,24 @@ project="$(basename "${cwd:-$PWD}")"
 
 start_file="$state_dir/$session.start"
 nid_file="$state_dir/$session.nid"
+pid_file="$state_dir/$session.pid"
+
+# Kill this session's waiting popup, if one is still running. The cmdline
+# check guards against a recycled pid: only a popup holding this session's
+# nid file is ours to kill.
+reap() {
+  [ -s "$pid_file" ] || return 0
+  local pid cmdline
+  pid="$(cat "$pid_file")"
+  rm -f "$pid_file"
+  [[ "$pid" =~ ^[0-9]+$ ]] || return 0
+  cmdline="$(tr '\0' ' ' <"/proc/$pid/cmdline" 2>/dev/null || true)"
+  [[ "$cmdline" == *" __popup "*" $nid_file "* ]] || return 0
+  kill -- "-$pid" 2>/dev/null || true
+}
 
 send() {
+  reap
   # --action makes notify-send outlive the hook, so the popup has to be
   # detached. setsid puts it in its own session, out of reach of the kill that
   # follows the 5s hook timeout, and the /dev/null redirects matter just as
@@ -114,6 +138,19 @@ send() {
 case "$action" in
 start)
   date +%s >"$start_file"
+  # You are back at the session, so whatever it last popped up is stale.
+  # Closing it in Plasma is what removes it from the screen; the reap covers a
+  # daemon that never answers. The id is dropped so the next popup starts
+  # fresh rather than replacing a notification that no longer exists.
+  reap
+  if [ -s "$nid_file" ]; then
+    gdbus call --session \
+      --dest org.freedesktop.Notifications \
+      --object-path /org/freedesktop/Notifications \
+      --method org.freedesktop.Notifications.CloseNotification \
+      "$(cat "$nid_file")" >/dev/null 2>&1 || true
+    rm -f "$nid_file"
+  fi
   ;;
 
 attention)
