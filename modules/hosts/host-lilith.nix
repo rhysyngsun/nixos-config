@@ -25,6 +25,12 @@
         ../../hosts/lilith/hardware-configuration.nix
       ];
 
+      # Plymouth and SDDM are themed by hand below; no catppuccin ports here.
+      catppuccin = {
+        enable = true;
+        autoEnable = false;
+      };
+
       i18n.inputMethod = {
         enable = true;
         type = "fcitx5";
@@ -92,6 +98,9 @@
         openssl
         vulkan-tools
         wireplumber
+        # pw-jack: runs a JACK client against pipewire without a global
+        # LD_LIBRARY_PATH, which is why `services.pipewire.jack` is off.
+        pipewire.jack
         mesa-demos
 
         wineWow64Packages.stable
@@ -142,7 +151,6 @@
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        jack.enable = true;
         wireplumber.enable = true;
       };
 
@@ -291,11 +299,9 @@
 
       services.devmon.enable = true;
 
-      services.journald = {
-        extraConfig = ''
-          # 3 days
-          MaxRetentionSec=259200
-        '';
+      services.journald.settings.Journal = {
+        # 3 days
+        MaxRetentionSec = 259200;
       };
 
       # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion

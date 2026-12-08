@@ -154,16 +154,16 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
 
     # Nixpkgs
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-master.url = "github:nixos/nixpkgs";
     nixpkgs.follows = "nixpkgs-stable";
     # nixpkgs.follows = "nixpkgs-master";
 
     # Home manager
-    # Pinned to the release matching `nixpkgs` (26.05). Tracking master instead
+    # Pinned to the release matching `nixpkgs` (26.11). Tracking master instead
     # trips home-manager's own version-mismatch warning on every eval.
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
 
     sops-nix.url = "github:Mic92/sops-nix";
     agenix.url = "github:yaxitech/ragenix";
@@ -207,9 +207,9 @@
     };
 
     # rice
-    stylix.url = "github:danth/stylix/release-24.11";
+    stylix.url = "github:danth/stylix/release-26.11";
     nix-rice.url = "github:bertof/nix-rice";
-    catppuccin.url = "github:catppuccin/nix/release-25.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
 
     catppcuccin-rofi = {
       url = "github:catppuccin/rofi";

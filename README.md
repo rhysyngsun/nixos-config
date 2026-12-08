@@ -124,6 +124,6 @@ requires the private key, which lives outside this repo at
   deleted. They are marked as such in the source.
 - `initialPassword` on the host is a placeholder and is meant to be changed after
   install.
-- Input pins are deliberately mismatched: nixpkgs tracks unstable while stylix
-  sits on `release-24.11` and catppuccin on `release-25.05`. Bumping them is not
-  a no-op.
+- Input pins are deliberate: nixpkgs, home-manager, stylix and catppuccin track
+  their 26.11 release branches, and wezterm sits on a fixed rev. Bumping them is
+  not a no-op.

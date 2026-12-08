@@ -83,6 +83,9 @@
       };
 
       catppuccin = {
+        # Only the ports enabled below; nothing is auto-enrolled.
+        enable = true;
+        autoEnable = false;
         accent = "lavender";
         flavor = "mocha";
         btop.enable = true;
@@ -114,6 +117,8 @@
         fzf = {
           enable = true;
           enableZshIntegration = true;
+          # atuin owns Ctrl-R.
+          historyWidget.command = "";
         };
 
         go = {

@@ -112,7 +112,7 @@ the registry - **never a relative path import**:
   flake.modules.homeManager.home-someone = {
     imports = [
       top.config.flake.modules.homeManager.programs-foo
-      inputs.stylix.homeManagerModules.stylix
+      inputs.stylix.homeModules.stylix
     ];
   };
 }
@@ -139,10 +139,10 @@ not invent an options layer.
   `home/<user>/home.nix` carries per-user identity (username, homeDirectory,
   stateVersion) and is imported by that user's roll-up. `home/wayland/` is
   reached through `modules/programs/programs-wayland.nix`.
-- `home/vendor/` - verbatim copies of home-manager modules that the pinned
-  release does not ship. Currently `pi-coding-agent.nix`, imported by both
-  `modules/home/home-*.nix` roll-ups. Each file carries a header with its
-  upstream rev - **do not edit them**, re-copy instead.
+- `home/vendor/` - the place for verbatim copies of home-manager modules that
+  the pinned release does not ship. None are needed at present. Each copy
+  carries a header with its upstream rev - **do not edit them**, re-copy
+  instead.
 - `nvf/` - Neovim in nvf's own `vim.*` schema, built against the `pkgs-edge`
   module argument by `modules/programs/programs-neovim.nix`, which smuggles the
   stable set back in as `pkgs-stable` for anything from `additions`.
@@ -210,16 +210,14 @@ it. sops-nix is the only secrets mechanism here - do not reach for agenix.
 - Untracked files are invisible to the flake. Worth repeating - it is the most
   common first-try failure.
 - Inputs are pinned on purpose and intentionally mismatched: `nixpkgs` follows
-  **`nixpkgs-stable`** (26.05); `nixpkgs-unstable` backs `pkgs-unstable` and
-  `nixpkgs-master` backs `pkgs-edge` (note the name mismatch); stylix is on
-  `release-24.11`, catppuccin on `release-25.05`, wezterm on a fixed rev. Do not
-  bump these opportunistically.
-- home-manager is pinned to `release-26.05` to match `nixpkgs`; tracking master
+  **`nixpkgs-stable`** (26.11); `nixpkgs-unstable` backs `pkgs-unstable` and
+  `nixpkgs-master` backs `pkgs-edge` (note the name mismatch); stylix and
+  catppuccin are on `release-26.11`, wezterm on a fixed rev. Do not bump these
+  opportunistically.
+- home-manager is pinned to `release-26.11` to match `nixpkgs`; tracking master
   trips home-manager's own version-mismatch warning. The cost is that
-  26.11-only modules must be vendored into `home/vendor/`, and 26.11-only
-  option spellings do not work - `programs.fzf.historyWidget.command` is
-  removed in 26.05, which is why `programs-desktop.nix` no longer sets it
-  (atuin owns Ctrl-R there regardless).
+  master-only modules must be vendored into `home/vendor/`, and master-only
+  option spellings do not work.
 - **NixOS modules cannot set `nixpkgs.*`.** `flake.nix` passes
   `nixpkgs.nixosModules.readOnlyPkgs`, which disables the usual nixpkgs module,
   so `nixpkgs.config`, `nixpkgs.overlays` and `nixpkgs.hostPlatform` are
