@@ -11,7 +11,22 @@
       home = {
         packages = with pkgs; [
           gita
-          gitleaks
+          # format.pretty below strips the `commit <sha>` lines gitleaks parses
+          # out of `git log -p`: range scans then report 0 commits and findings
+          # carry no SHA, so .gitleaksignore fingerprints never match. Give
+          # gitleaks git's default log format without changing it for
+          # interactive use.
+          (symlinkJoin {
+            name = "gitleaks-wrapped";
+            paths = [ gitleaks ];
+            nativeBuildInputs = [ makeWrapper ];
+            postBuild = ''
+              wrapProgram $out/bin/gitleaks \
+                --set GIT_CONFIG_COUNT 1 \
+                --set GIT_CONFIG_KEY_0 format.pretty \
+                --set GIT_CONFIG_VALUE_0 medium
+            '';
+          })
           pre-commit
           pkgs-unstable.prek
           shellcheck
