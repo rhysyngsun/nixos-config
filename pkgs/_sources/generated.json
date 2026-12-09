@@ -76,12 +76,12 @@
             "name": null,
             "owner": "dagger",
             "repo": "dagger",
-            "rev": "v0.21.11",
-            "sha256": "sha256-vE1flfcSZK0GluFORnXRPgaSAh7jjPIn8C1vk17r1Ag=",
+            "rev": "v0.21.12",
+            "sha256": "sha256-b3fUPfys7MoWGUW/6CbWld1Eg64VO20kxhxp70U7AOo=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "v0.21.11"
+        "version": "v0.21.12"
     },
     "godot-48-beta": {
         "cargoLock": null,
@@ -131,7 +131,7 @@
     "lean-ctx": {
         "cargoLock": {
             "rust/Cargo.lock": [
-                "sha256-JgG3G8Kq4A_chLLGNHn6h+1XkTQq6Ypdp35JDmF+rEo=/rust/Cargo.lock",
+                "sha256-hZ0spGBmhZ1Cebzk1t_vHXY6pFjUsdfXhxL4qy2Yntg=/rust/Cargo.lock",
                 {}
             ]
         },
@@ -142,15 +142,15 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-JgG3G8Kq4A/chLLGNHn6h+1XkTQq6Ypdp35JDmF+rEo=",
+            "sha256": "sha256-hZ0spGBmhZ1Cebzk1t/vHXY6pFjUsdfXhxL4qy2Yntg=",
             "type": "url",
-            "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.2/lean-ctx-3.12.2-source.tar.gz"
+            "url": "https://github.com/yvgude/lean-ctx/releases/download/v3.12.16/lean-ctx-3.12.16-source.tar.gz"
         },
-        "version": "3.12.2"
+        "version": "3.12.16"
     },
     "nvim-treesitter": {
         "cargoLock": null,
-        "date": "2026-10-19",
+        "date": "2026-12-08",
         "extract": null,
         "name": "nvim-treesitter",
         "passthru": null,
@@ -160,17 +160,17 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "29212d826054bb2948fa9d3a99eca9bf6a050eb2",
-            "sha256": "sha256-AVEAmYYl94+Llyp63Sq1VRRJDruNBVmJRmKCIU9vorw=",
+            "rev": "a7250f678e38943f12cd72c6d962ad564626c0aa",
+            "sha256": "sha256-8gh5e999a6qPcdVouqFAxrNJ8s8ItYZCV8Jz4lsQqko=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/nvim-treesitter/nvim-treesitter"
         },
-        "version": "29212d826054bb2948fa9d3a99eca9bf6a050eb2"
+        "version": "a7250f678e38943f12cd72c6d962ad564626c0aa"
     },
     "odl-agent-kit": {
         "cargoLock": null,
-        "date": "2026-11-24",
+        "date": "2026-12-09",
         "extract": null,
         "name": "odl-agent-kit",
         "passthru": null,
@@ -180,13 +180,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "56c162775c56e5c749fe3d2d6ee477c780f42dca",
-            "sha256": "sha256-QZGnhOw725hhobr3ztTaXwfWClya5na0zjpH3RZvtjQ=",
+            "rev": "4d336728c2c8f394d000d1fb2cac6651b3e05146",
+            "sha256": "sha256-mxvzLnJVbrx2Iwvrn3XmIWhJe+ksXQvogodlKzd0iN0=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/mitodl/agent-kit.git"
         },
-        "version": "56c162775c56e5c749fe3d2d6ee477c780f42dca"
+        "version": "4d336728c2c8f394d000d1fb2cac6651b3e05146"
     },
     "omnigraph": {
         "cargoLock": null,
@@ -212,15 +212,15 @@
         "pinned": false,
         "src": {
             "name": null,
-            "sha256": "sha256-BvneRaIap6Fr9cBSUTUh+YeTzZxXA2uTaPyteZ6WqP8=",
+            "sha256": "sha256-QddNkHUg0KUFGuoSixRePDlpXPg6OE5G2Yx07uLTlZI=",
             "type": "url",
-            "url": "https://github.com/apple/pkl-lsp/releases/download/0.8.0/pkl-lsp-0.8.0.jar"
+            "url": "https://github.com/apple/pkl-lsp/releases/download/0.9.0/pkl-lsp-0.9.0.jar"
         },
-        "version": "0.8.0"
+        "version": "0.9.0"
     },
     "pkl-neovim": {
         "cargoLock": null,
-        "date": "2026-09-30",
+        "date": "2026-11-11",
         "extract": null,
         "name": "pkl-neovim",
         "passthru": null,
@@ -232,12 +232,12 @@
             "name": null,
             "owner": "apple",
             "repo": "pkl-neovim",
-            "rev": "20bfa7232262f36da45470170e7a954e487f4ac6",
-            "sha256": "sha256-gHq7RL/Y+nDwG07zjmG3QDlEoGlEhjsAK3+TaWwrfIk=",
+            "rev": "5f2c62138b8c12604f13cf3c3b0baa8600ed639f",
+            "sha256": "sha256-EpuDUJ9/O6gdJNaDydUF0WcoFTBE+MEViEV5HHJWy6s=",
             "sparseCheckout": [],
             "type": "github"
         },
-        "version": "20bfa7232262f36da45470170e7a954e487f4ac6"
+        "version": "5f2c62138b8c12604f13cf3c3b0baa8600ed639f"
     },
     "rhysyngsun-agent-skills": {
         "cargoLock": null,
@@ -303,7 +303,7 @@
     },
     "tree-sitter-pkl": {
         "cargoLock": null,
-        "date": "2026-10-01",
+        "date": "2026-11-05",
         "extract": null,
         "name": "tree-sitter-pkl",
         "passthru": null,
@@ -313,13 +313,13 @@
             "fetchSubmodules": false,
             "leaveDotGit": false,
             "name": null,
-            "rev": "c837eff683d62f3cb5e6309b44c257640f202d4b",
-            "sha256": "sha256-wV0UzT1GB/sWlDTGK7Sij/eIBYIu4vM7O5zKf/Qde8g=",
+            "rev": "438dc0ddd3785ffa4d173a91fa956e193957d022",
+            "sha256": "sha256-2quZj51vgNbqxWxEdwkqasPXUvz1+AXJOQI+byUU9q0=",
             "sparseCheckout": [],
             "type": "git",
             "url": "https://github.com/apple/tree-sitter-pkl"
         },
-        "version": "c837eff683d62f3cb5e6309b44c257640f202d4b"
+        "version": "438dc0ddd3785ffa4d173a91fa956e193957d022"
     },
     "whichpy-nvim": {
         "cargoLock": null,

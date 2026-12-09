@@ -181,7 +181,7 @@
               prunetags = true;
             };
 
-            format.pretty = "format:%C(blue)%ad%Creset %C(yellow)%h%C(green)%d%Creset %C(blue)%s %C(magenta) [%an]%Creset";
+            format.pretty = "format:%C(yellow)%<|(12)%h%C(reset)%C(blue)%<|(27,trunc)%ar%C(reset)%C(magenta)%<|(47,trunc)%aN%C(reset)%C(auto)%d%C(reset) %s";
 
             init.defaultBranch = "main";
 

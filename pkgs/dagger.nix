@@ -14,7 +14,7 @@ buildGoModule {
   version = lib.removePrefix "v" source.version;
   inherit (source) src;
 
-  vendorHash = "sha256-8G7CyO9mfrP/tUcmcIuTLIcZkLIa7XZeh8NPzfqXxj4=";
+  vendorHash = "sha256-xvheqIGDXcDWGneX3pnZce9eCvVGH6xKYCPMvC5P8Yc=";
 
   subPackages = [ "cmd/dagger" ];
 

@@ -2,6 +2,12 @@
   lib,
   rustPlatform,
   makeWrapper,
+  pkg-config,
+  zstd,
+  rust-jemalloc-sys,
+  aws-lc,
+  dbus,
+  sqlite,
   onnxruntime,
   versionCheckHook,
   source,
@@ -20,7 +26,21 @@ rustPlatform.buildRustPackage {
   # `outputHashes` is empty because the lock has no `source = "git+..."` entries.
   cargoLock = source.cargoLock."rust/Cargo.lock";
 
-  nativeBuildInputs = [ makeWrapper ];
+  # rustPlatform's `cargoUseSystemLibs` hook points the vendored `-sys` crates
+  # at system libraries instead of their bundled C sources, so each one needs
+  # its library here (and pkg-config to find it).
+  nativeBuildInputs = [
+    makeWrapper
+    pkg-config
+  ];
+
+  buildInputs = [
+    zstd
+    rust-jemalloc-sys
+    aws-lc
+    dbus
+    sqlite
+  ];
 
   # Since 3.12 the dashboard UI is a separate signed package (the Cockpit) that
   # the engine proxies to, and every install path for it reads these through

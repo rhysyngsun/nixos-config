@@ -44,13 +44,13 @@
   };
   dagger = {
     pname = "dagger";
-    version = "v0.21.11";
+    version = "v0.21.12";
     src = fetchFromGitHub {
       owner = "dagger";
       repo = "dagger";
-      rev = "v0.21.11";
+      rev = "v0.21.12";
       fetchSubmodules = false;
-      sha256 = "sha256-vE1flfcSZK0GluFORnXRPgaSAh7jjPIn8C1vk17r1Ag=";
+      sha256 = "sha256-b3fUPfys7MoWGUW/6CbWld1Eg64VO20kxhxp70U7AOo=";
     };
   };
   godot-48-beta = {
@@ -79,13 +79,13 @@
   };
   lean-ctx = {
     pname = "lean-ctx";
-    version = "3.12.2";
+    version = "3.12.16";
     src = fetchurl {
-      url = "https://github.com/yvgude/lean-ctx/releases/download/v3.12.2/lean-ctx-3.12.2-source.tar.gz";
-      sha256 = "sha256-JgG3G8Kq4A/chLLGNHn6h+1XkTQq6Ypdp35JDmF+rEo=";
+      url = "https://github.com/yvgude/lean-ctx/releases/download/v3.12.16/lean-ctx-3.12.16-source.tar.gz";
+      sha256 = "sha256-hZ0spGBmhZ1Cebzk1t/vHXY6pFjUsdfXhxL4qy2Yntg=";
     };
     cargoLock."rust/Cargo.lock" = {
-      lockFile = ./. + "/sha256-JgG3G8Kq4A_chLLGNHn6h+1XkTQq6Ypdp35JDmF+rEo=/rust/Cargo.lock";
+      lockFile = ./. + "/sha256-hZ0spGBmhZ1Cebzk1t_vHXY6pFjUsdfXhxL4qy2Yntg=/rust/Cargo.lock";
       outputHashes = {
 
       };
@@ -93,31 +93,31 @@
   };
   nvim-treesitter = {
     pname = "nvim-treesitter";
-    version = "29212d826054bb2948fa9d3a99eca9bf6a050eb2";
+    version = "a7250f678e38943f12cd72c6d962ad564626c0aa";
     src = fetchgit {
       url = "https://github.com/nvim-treesitter/nvim-treesitter";
-      rev = "29212d826054bb2948fa9d3a99eca9bf6a050eb2";
+      rev = "a7250f678e38943f12cd72c6d962ad564626c0aa";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-AVEAmYYl94+Llyp63Sq1VRRJDruNBVmJRmKCIU9vorw=";
+      sha256 = "sha256-8gh5e999a6qPcdVouqFAxrNJ8s8ItYZCV8Jz4lsQqko=";
     };
-    date = "2026-10-19";
+    date = "2026-12-08";
   };
   odl-agent-kit = {
     pname = "odl-agent-kit";
-    version = "56c162775c56e5c749fe3d2d6ee477c780f42dca";
+    version = "4d336728c2c8f394d000d1fb2cac6651b3e05146";
     src = fetchgit {
       url = "https://github.com/mitodl/agent-kit.git";
-      rev = "56c162775c56e5c749fe3d2d6ee477c780f42dca";
+      rev = "4d336728c2c8f394d000d1fb2cac6651b3e05146";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-QZGnhOw725hhobr3ztTaXwfWClya5na0zjpH3RZvtjQ=";
+      sha256 = "sha256-mxvzLnJVbrx2Iwvrn3XmIWhJe+ksXQvogodlKzd0iN0=";
     };
-    date = "2026-11-24";
+    date = "2026-12-09";
   };
   omnigraph = {
     pname = "omnigraph";
@@ -129,23 +129,23 @@
   };
   pkl-lsp = {
     pname = "pkl-lsp";
-    version = "0.8.0";
+    version = "0.9.0";
     src = fetchurl {
-      url = "https://github.com/apple/pkl-lsp/releases/download/0.8.0/pkl-lsp-0.8.0.jar";
-      sha256 = "sha256-BvneRaIap6Fr9cBSUTUh+YeTzZxXA2uTaPyteZ6WqP8=";
+      url = "https://github.com/apple/pkl-lsp/releases/download/0.9.0/pkl-lsp-0.9.0.jar";
+      sha256 = "sha256-QddNkHUg0KUFGuoSixRePDlpXPg6OE5G2Yx07uLTlZI=";
     };
   };
   pkl-neovim = {
     pname = "pkl-neovim";
-    version = "20bfa7232262f36da45470170e7a954e487f4ac6";
+    version = "5f2c62138b8c12604f13cf3c3b0baa8600ed639f";
     src = fetchFromGitHub {
       owner = "apple";
       repo = "pkl-neovim";
-      rev = "20bfa7232262f36da45470170e7a954e487f4ac6";
+      rev = "5f2c62138b8c12604f13cf3c3b0baa8600ed639f";
       fetchSubmodules = false;
-      sha256 = "sha256-gHq7RL/Y+nDwG07zjmG3QDlEoGlEhjsAK3+TaWwrfIk=";
+      sha256 = "sha256-EpuDUJ9/O6gdJNaDydUF0WcoFTBE+MEViEV5HHJWy6s=";
     };
-    date = "2026-09-30";
+    date = "2026-11-11";
   };
   rhysyngsun-agent-skills = {
     pname = "rhysyngsun-agent-skills";
@@ -187,17 +187,17 @@
   };
   tree-sitter-pkl = {
     pname = "tree-sitter-pkl";
-    version = "c837eff683d62f3cb5e6309b44c257640f202d4b";
+    version = "438dc0ddd3785ffa4d173a91fa956e193957d022";
     src = fetchgit {
       url = "https://github.com/apple/tree-sitter-pkl";
-      rev = "c837eff683d62f3cb5e6309b44c257640f202d4b";
+      rev = "438dc0ddd3785ffa4d173a91fa956e193957d022";
       fetchSubmodules = false;
       deepClone = false;
       leaveDotGit = false;
       sparseCheckout = [ ];
-      sha256 = "sha256-wV0UzT1GB/sWlDTGK7Sij/eIBYIu4vM7O5zKf/Qde8g=";
+      sha256 = "sha256-2quZj51vgNbqxWxEdwkqasPXUvz1+AXJOQI+byUU9q0=";
     };
-    date = "2026-10-01";
+    date = "2026-11-05";
   };
   whichpy-nvim = {
     pname = "whichpy-nvim";
